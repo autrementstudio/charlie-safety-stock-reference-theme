@@ -1,0 +1,41 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "header-group.json",
+  "context": {
+    "market": "uk"
+  },
+  "sections": {
+    "header_announcements_9jGBFp": {
+      "settings": {},
+      "blocks": {
+        "announcement_pchLw": {
+          "type": "_announcement",
+          "name": "t:names.announcement",
+          "disabled": false,
+          "settings": {
+            "text": "Shop our latest arrivals!",
+            "link": "",
+            "header-c23affb7db5b47b76878372127c523b9": null,
+            "font": "var(--font-subheading--family)",
+            "font_size": "0.75rem",
+            "weight": "",
+            "letter_spacing": "normal",
+            "case": "none"
+          }
+        }
+      },
+      "block_order": [
+        "announcement_pchLw",
+        "announcement_BxgCk9"
+      ]
+    }
+  }
+}
