@@ -1,4 +1,4 @@
-# Charlie Theme Safety Stock Reference
+# Charlie Safety Stock Reference Theme
 
 This is a reference Shopify theme implementation showing how to integrate Charlie's safety stock metafields.
 
@@ -18,6 +18,9 @@ This is a reference Shopify theme implementation showing how to integrate Charli
 | `snippets/variant-swatches.liquid` | Swatch availability states |
 | `blocks/buy-buttons.liquid` | Add to cart button state |
 | `snippets/quick-add.liquid` | Quick add modal availability |
+| `snippets/price.liquid` | Price display variant selection |
+| `snippets/card-gallery.liquid` | Sold Out badge on cards |
+| `blocks/product-inventory.liquid` | Inventory status display |
 
 ## Documentation
 
