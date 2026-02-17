@@ -21,6 +21,7 @@
   endif
 
   assign inventory_ns = 'app--303723511809--inventory'
+  assign safety_enabled = shop.metafields[inventory_ns].safety_stock_enabled.value
 %}
 
 <swatches-variant-picker-component
@@ -67,9 +68,13 @@
               if featured_media == blank
                 if product_option_value.variant == blank
                   for variant in product_resource.variants
-                    assign safety_available_meta = variant.metafields[inventory_ns].available
-                    if safety_available_meta != nil
-                      assign loop_variant_available = safety_available_meta
+                    if safety_enabled
+                      assign safety_available_meta = variant.metafields[inventory_ns].available
+                      if safety_available_meta != nil
+                        assign loop_variant_available = safety_available_meta
+                      else
+                        assign loop_variant_available = variant.available
+                      endif
                     else
                       assign loop_variant_available = variant.available
                     endif
@@ -134,16 +139,20 @@
     {%- endfor -%}
     {% liquid
       assign variant = product_resource.selected_or_first_available_variant
-      assign safety_available_meta = variant.metafields[inventory_ns].available
-      if safety_available_meta != nil
-        assign variant_available = safety_available_meta
+      if safety_enabled
+        assign safety_available_meta = variant.metafields[inventory_ns].available
+        if safety_available_meta != nil
+          assign variant_available = safety_available_meta
+        else
+          assign variant_available = variant.available
+        endif
       else
         assign variant_available = variant.available
       endif
     %}
     <script type="application/json">
       {%- capture variant_json -%}{{ variant | json }}{%- endcapture -%}
-      {%- if safety_available_meta != nil -%}
+      {%- if safety_enabled and safety_available_meta != nil -%}
         {%- if variant_available == true or variant_available == 'true' -%}
           {%- assign variant_json = variant_json | replace: '"available":false', '"available":true' -%}
           {{- variant_json | replace: '"available": false', '"available": true' -}}

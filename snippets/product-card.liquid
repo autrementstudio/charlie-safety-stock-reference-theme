@@ -22,9 +22,14 @@
 
 {% liquid
   assign inventory_ns = 'app--303723511809--inventory'
-  assign safety_available_meta = product.metafields[inventory_ns].available
-  if safety_available_meta != nil
-    assign product_available = safety_available_meta
+  assign safety_enabled = shop.metafields[inventory_ns].safety_stock_enabled.value
+  if safety_enabled
+    assign safety_available_meta = product.metafields[inventory_ns].available
+    if safety_available_meta != nil
+      assign product_available = safety_available_meta
+    else
+      assign product_available = product.available
+    endif
   else
     assign product_available = product.available
   endif
@@ -44,7 +49,7 @@
 
   # Logic to determine which variant URL to use (matching swatch selection logic)
   assign safety_first_variant = nil
-  if product.metafields[inventory_ns].available.value
+  if safety_enabled and product.metafields[inventory_ns].available.value
     assign safety_first_variant = product.metafields[inventory_ns].first_available_variant.value
   endif
   assign variant_to_link = product.selected_variant | default: safety_first_variant | default: product.selected_or_first_available_variant
