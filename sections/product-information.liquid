@@ -27,14 +27,19 @@
 {% if section.settings.enable_sticky_add_to_cart %}
   {% liquid
     assign inventory_ns = 'app--303723511809--inventory'
+    assign safety_enabled = shop.metafields[inventory_ns].safety_stock_enabled.value
     assign safety_first_variant = nil
-    if product.metafields[inventory_ns].available.value
+    if safety_enabled and product.metafields[inventory_ns].available.value
       assign safety_first_variant = product.metafields[inventory_ns].first_available_variant.value
     endif
     assign current_variant = product.selected_variant | default: safety_first_variant | default: product.selected_or_first_available_variant
-    assign safety_available_meta = current_variant.metafields[inventory_ns].available
-    if safety_available_meta != nil
-      assign current_variant_available = safety_available_meta
+    if safety_enabled
+      assign safety_available_meta = current_variant.metafields[inventory_ns].available
+      if safety_available_meta != nil
+        assign current_variant_available = safety_available_meta
+      else
+        assign current_variant_available = current_variant.available
+      endif
     else
       assign current_variant_available = current_variant.available
     endif

@@ -7,8 +7,9 @@
 
 {%- liquid
   assign inventory_ns = 'app--303723511809--inventory'
+  assign safety_enabled = shop.metafields[inventory_ns].safety_stock_enabled.value
   assign safety_first_variant = nil
-  if product_resource.metafields[inventory_ns].available.value
+  if safety_enabled and product_resource.metafields[inventory_ns].available.value
     assign safety_first_variant = product_resource.metafields[inventory_ns].first_available_variant.value
   endif
   assign selected_variant = product_resource.selected_variant | default: safety_first_variant | default: product_resource.selected_or_first_available_variant

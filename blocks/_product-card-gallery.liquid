@@ -2,9 +2,14 @@
 
 {% assign product = closest.product %}
 {% assign inventory_ns = 'app--303723511809--inventory' %}
-{% assign safety_available_meta = product.metafields[inventory_ns].available %}
-{% if safety_available_meta != nil %}
-  {% assign product_available = safety_available_meta %}
+{% assign safety_enabled = shop.metafields[inventory_ns].safety_stock_enabled.value %}
+{% if safety_enabled %}
+  {% assign safety_available_meta = product.metafields[inventory_ns].available %}
+  {% if safety_available_meta != nil %}
+    {% assign product_available = safety_available_meta %}
+  {% else %}
+    {% assign product_available = product.available %}
+  {% endif %}
 {% else %}
   {% assign product_available = product.available %}
 {% endif %}

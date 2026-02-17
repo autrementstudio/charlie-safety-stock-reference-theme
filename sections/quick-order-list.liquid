@@ -3,6 +3,8 @@
 {% liquid
   assign items_in_cart = cart | line_items_for: product
   assign quick_order_form_id = 'QuickOrder-ProductForm-' | append: product.id | append: '-' | append: section.id
+  assign inventory_ns = 'app--303723511809--inventory'
+  assign safety_enabled = shop.metafields[inventory_ns].safety_stock_enabled.value
 %}
 
 <script
@@ -135,10 +137,13 @@
                   assign remove_button_aria_label = 'accessibility.remove_item' | t: title: variant.title | escape
                   assign sold_out_message = 'products.product.sold_out' | t
 
-                  assign inventory_ns = 'app--303723511809--inventory'
-                  assign safety_available_meta = variant.metafields[inventory_ns].available
-                  if safety_available_meta != nil
-                    assign variant_available = safety_available_meta
+                  if safety_enabled
+                    assign safety_available_meta = variant.metafields[inventory_ns].available
+                    if safety_available_meta != nil
+                      assign variant_available = safety_available_meta
+                    else
+                      assign variant_available = variant.available
+                    endif
                   else
                     assign variant_available = variant.available
                   endif
